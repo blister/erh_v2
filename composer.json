@@ -8,8 +8,7 @@
     "autoload": {
 		"classmap": [
 			"includes/",
-			"includes/Autoload/",
-			"includes/App/"
+			"includes/Autoload/"
 		],
 		"files": [
 			"includes/Autoload/PainfreeUtils.php"
