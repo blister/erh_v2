@@ -43,6 +43,9 @@
 
 
 		$post_file = "{$App->BASE_PATH}/templates/views/blog/posts/{$article_object['file']}";
+		$article_object['full-path']   = $post_file;
+		$article_object['is-file']     = is_file($post_file);
+		$article_object['is-readable'] = is_readable($post_file);
 		if ( is_file($post_file) && is_readable($post_file) ) {
 			$contents = file_get_contents($post_file);
 

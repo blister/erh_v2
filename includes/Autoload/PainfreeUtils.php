@@ -1324,6 +1324,8 @@ function big404(mixed ...$args) : void {
 			<head>
 				<title>PHPainfree2 Error! - [{$App->env}]</title>
 				<link href=\"/css/styles.css\" rel=\"stylesheet\">
+				<link rel=\"stylesheet\" href=\"https://unpkg.com/normalize.css\">
+				<link rel=\"stylesheet\" href=\"https://unpkg.com/magick.css\">
 			</head>
 			<body>
 				{$nice_error}
