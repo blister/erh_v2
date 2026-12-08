@@ -54,7 +54,8 @@
 				The Wayback Machine saved the day!
 			</aside>
 			<p>
-				Originally published on <strong><?= nice_date($date['nice']); ?></strong>.
+				Originally published on<br>
+				<strong><?= nice_date($date['nice']); ?></strong>.
 			</p>
         </section>
 
