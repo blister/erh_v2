@@ -11,6 +11,13 @@
 				margin-bottom: 2em;
 			}
 
+			.parsedown h2 {
+				font-family: Caveat, cursive;
+			}
+			.parsedown h3 {
+				font-family: Caveat, cursive;
+			}
+
 			.two-columns {
 				display: flex;
 				flex-wrap: wrap;
@@ -48,16 +55,6 @@
 		<!-- Features section-->
 
 		<!-- Businesses section-->
-        <section id="details">
-			<h1 style="font-family:Caveat,cursive;"><?= $article['title']; ?></h1>
-			<aside>
-				The Wayback Machine saved the day!
-			</aside>
-			<p>
-				Originally published on<br>
-				<strong><?= nice_date($date['nice']); ?></strong>.
-			</p>
-        </section>
 
 		<a name="blog"></a>
 		<section id="blog">
