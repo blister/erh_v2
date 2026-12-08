@@ -17,6 +17,14 @@
 				font-family: Caveat, cursive;
 			}
 
+			.parsedown h2 {
+				margin-top: 4rem;
+			}
+
+			.parsedown h3 {
+				margin-top: 4rem;
+			}
+
 			.two-columns {
 				display: flex;
 				flex-wrap: wrap;
