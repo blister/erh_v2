@@ -27,7 +27,7 @@ if ( $App->htmx && ! $App->htmx_boosted && file_exists("{$App->BASE_PATH}/templa
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 	<head>
 		<title><?= $Painfree->safe($App->title()); ?></title>
 
@@ -58,8 +58,11 @@ if ( $App->htmx && ! $App->htmx_boosted && file_exists("{$App->BASE_PATH}/templa
 
 		<!-- Special PHPainfree demo development CSS -->
 		<?= $Painfree->load_css('painfree_development'); ?> 
+
+		<style type="text/css">
+		</style>
 	</head>
-	<body id="app-body" class="">
+	<body id="app-body" class="body-container">
 		<main>
 <?php
 		include $Painfree->load_view('header');
