@@ -63,7 +63,9 @@
 			);	
 
 			if ( isset($posts[$this->view]) ) {
-				return $posts[$this->view];
+				return array(
+					$this->view => $posts[$this->view],
+				);
 			}
 
 			return null;
@@ -85,6 +87,7 @@
 			header('X-Frame-Options: SAMEORIGIN');
 
 			$this->blog_route = $this->blog_route();
+			
 			if ( $this->blog_route ) {
 				require_once "Controllers/blog.php";
 
