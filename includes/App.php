@@ -47,7 +47,7 @@
 			return $this->title;
 		}
 
-		public function blog_route() : bool {
+		public function blog_route() : ?array {
 			$posts = array(
 				'2010' => array(
 					'04' => array(
@@ -65,6 +65,8 @@
 			if ( isset($posts[$this->view]) ) {
 				return $posts[$this->view];
 			}
+
+			return null;
 		}
 
 		/**
