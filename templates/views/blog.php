@@ -9,7 +9,6 @@
 
 	if ( $article ) {
 		include 'blog/article.php';
-		include 'blog/404.php';
 	} else if ( $day ) {
 		// include 'blog/day.php';
 	} else if ( $month ) {

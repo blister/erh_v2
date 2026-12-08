@@ -89,7 +89,7 @@
 		<a name="blog"></a>
 		<section id="blog">
 			<div class="parsedown">
-				<?= $pd->text($article['content']); ?>
+				<?= $pd->text($article['contents']); ?>
 			</div>
 		</section>
 		
