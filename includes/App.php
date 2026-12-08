@@ -13,6 +13,8 @@
 	 * App Singleton
 	 */
 	class App {
+		public string $env = 'development';
+
 		private string $title = 'Eric Ryan Harrison Builds Things';
 
 		// if HX-Request header is sent, we're an htmx-powered request
@@ -20,10 +22,13 @@
 		public bool $htmx_boosted = false;
 
 		// routing defaults
-		public string $route;
-		public string $view   = '';
-		public string $id     = '';
-		public string $action = '';
+		public ?array $blog_route  = [];
+		public ?array $route_parts = [];
+		public string $route       = '';
+		public string $view        = '';
+		public string $subview     = '';
+		public string $id          = '';
+		public string $action      = '';
 
 		// controller/view data storage
 		public array $data    = []; // publicly exposed "json" data
@@ -42,6 +47,26 @@
 			return $this->title;
 		}
 
+		public function blog_route() : bool {
+			$posts = array(
+				'2010' => array(
+					'04' => array(
+						'21' => array(
+							'how-i-build-php-applications' => array(
+								'title'  => 'How I Write PHP Applications',
+								'author' => 'Eric Ryan Harrison',
+								'file'   => 'how-i-build-php-applications.md',
+							),
+						),
+					),
+				),
+			);	
+
+			if ( isset($posts[$this->view]) ) {
+				return $posts[$this->view];
+			}
+		}
+
 		/**
 		 * $App->route() takes the $Painfree->route value and attempts
 		 * to load a controller from `/includes/Controllers/`.
@@ -57,7 +82,11 @@
 			
 			header('X-Frame-Options: SAMEORIGIN');
 
-			if ( file_exists("{$this->BASE_PATH}/includes/Controllers/{$this->view}.php") ) {
+			$this->blog_route = $this->blog_route();
+			if ( $this->blog_route ) {
+				require_once "Controllers/blog.php";
+
+			} else if ( file_exists("{$this->BASE_PATH}/includes/Controllers/{$this->view}.php") ) {
 				require_once "Controllers/{$this->view}.php";
 
 				$headers = apache_request_headers();
@@ -81,6 +110,8 @@
 		private function __setRoutes() : void {
 			$routes = explode('/', $this->route);
 
+			$this->route_parts = $routes;
+
 			// default route is set in PainfreeConfig.php
 			if ( count($routes) ) {
 				$this->view = array_shift($routes);
@@ -101,6 +132,8 @@
 			global $Painfree;
 
 			$this->BASE_PATH = str_replace('/htdocs', '', $_SERVER['DOCUMENT_ROOT']);
+
+			$this->env = $_ENV["ENVIRONMENT"] ?? 'development';
 
 			// $this->db = $Painfree->db;
       // OR

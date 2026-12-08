@@ -1,5 +1,31 @@
 {
+    "name": "blister/ericharrison",
+    "description": "ericharrison-info is the primary website of ericharrison.info",
+	"homepage": "https://ericharrison.info",
+
+    "type": "project",
+    "license": "BSD-3",
+    "autoload": {
+		"classmap": [
+			"includes/",
+			"includes/Autoload/",
+			"includes/App/"
+		],
+		"files": [
+			"includes/Autoload/PainfreeUtils.php"
+		],
+        "psr-4": {
+            "Programming-is-Easy\\Phpainfree\\": "includes/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Eric Ryan Harrison",
+            "email": "me@ericharrison.info"
+        }
+    ],
     "require": {
-        "vlucas/phpdotenv": "^5.6"
+        "vlucas/phpdotenv": "^5.8",
+        "erusev/parsedown": "^1.8"
     }
 }
