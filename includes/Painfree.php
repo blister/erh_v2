@@ -29,7 +29,7 @@ $Painfree->URI .= $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
 // process Autoload folder
 $loaders = $Painfree->autoload();
 foreach ( $loaders as $load ) {
-	include $load;
+	include_once $load;
 }
 
 include $Painfree->logic(); // load the application logic controller and process the request
