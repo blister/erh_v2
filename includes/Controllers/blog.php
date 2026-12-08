@@ -53,6 +53,8 @@
 		}
 		
 		$App->objects['article'] = $article_object;
+
+		$App->title($article_object['title'], true);
 	}
 
 	$App->objects['date'] = $date_object;

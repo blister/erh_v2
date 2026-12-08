@@ -53,7 +53,7 @@
 					'04' => array(
 						'21' => array(
 							'how-i-build-php-applications' => array(
-								'title'  => 'How I Write PHP Applications',
+								'title'  => 'How I Build PHP Applications',
 								'author' => 'Eric Ryan Harrison',
 								'file'   => 'how-i-build-php-applications.md',
 							),

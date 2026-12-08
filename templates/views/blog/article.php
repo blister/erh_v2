@@ -46,12 +46,35 @@
 		<!-- </section> -->
 
 		<!-- Features section-->
+
+		<!-- Businesses section-->
+        <section id="details">
+			<h1 style="font-family:Caveat,cursive;"><?= $article['title']; ?></h1>
+			<aside>
+				The Wayback Machine saved the day!
+			</aside>
+			<p>
+				This article was originally published on <strong><?= nice_date($date['nice']); ?></strong>.
+			</p>
+        </section>
+
+		<a name="blog"></a>
+		<section id="blog">
+			<div class="parsedown">
+				<?= $pd->text($article['contents']); ?>
+			</div>
+		</section>
+		
         <section id="introduction">
 			<div class="two-columns">
 				<div>
 					<h1 style="font-family:Caveat,cursive;">I'm Eric!</h1>
 					<figure>
-						<img loading="lazy" src="/images/eric.jpg" alt="Picture of Eric Ryan Harrison">
+						<img
+							loading="lazy"
+							src="/images/eric.jpg"
+							alt="Picture of Eric Ryan Harrison"
+						>
 						<figcaption>That is me ^</figcaption>
 					</figure>
 				</div>
@@ -74,22 +97,3 @@
         </section>
 		
 		<hr>
-
-		<!-- Businesses section-->
-        <section id="details">
-			<h2><?= $article['title']; ?></h2>
-			<aside>
-				The Wayback Machine saved the day!
-			</aside>
-			<p>
-				This article was originally published on <strong><?= nice_date($date['nice']); ?></strong>.
-			</p>
-        </section>
-
-		<a name="blog"></a>
-		<section id="blog">
-			<div class="parsedown">
-				<?= $pd->text($article['contents']); ?>
-			</div>
-		</section>
-		
