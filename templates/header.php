@@ -42,8 +42,8 @@
 		<p style="text-align: center; margin-top:-2.3rem; margin-bottom:-0.2rem; margin-left:-15rem; font-size: 1.4rem">builds things</p>
 		<nav>
 			<ul>
-				<li><a href="#startups" data-scroll="startups">Startups</a></li>
-				<li><a href="#opensource" data-scroll="opensource">Open Source</a></li>
+				<li><a href="/#startups" data-scroll="startups">Startups</a></li>
+				<li><a href="/#opensource" data-scroll="opensource">Open Source</a></li>
 				<li><a target="_blank" href="https://github.com/blister">Github</a></li>
 				<li><a target="_blank" href="https://discord.gg/4vsqB87">Discord</a></li>
 			</ul>
