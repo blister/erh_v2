@@ -89,6 +89,7 @@
 			$this->blog_route = $this->blog_route();
 			
 			if ( $this->blog_route ) {
+				$this->view = 'blog';
 				require_once "Controllers/blog.php";
 
 			} else if ( file_exists("{$this->BASE_PATH}/includes/Controllers/{$this->view}.php") ) {
