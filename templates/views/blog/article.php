@@ -11,9 +11,8 @@
 				margin-bottom: 2em;
 			}
 
-			.parsedown h2 {
-				font-family: Caveat, cursive;
-			}
+			.parsedown h1,
+			.parsedown h2,
 			.parsedown h3 {
 				font-family: Caveat, cursive;
 			}

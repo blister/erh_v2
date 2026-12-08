@@ -1,5 +1,5 @@
-## How I Build PHP Applications
-April 21st, 2010 
+# How I Build PHP Applications
+- April 21st, 2010 
 
 I think that everyone who does web development for a living will agree that PHP is not the best language for building applications. The common complaints are:
 
