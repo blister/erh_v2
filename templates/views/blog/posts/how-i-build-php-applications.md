@@ -60,21 +60,21 @@ Here’s What I Do
 The first thing I do when I start a new project is build out my directory structure.
 
 - **top_level_project_directory/**
- - htdocs/
-  - js/
-  - images/
-  - css/
-  - **index.php**
-  -.htaccess
- - includes/
-  - core/
-  - model/
-  - **{AppName}.php**
- - templates/
-  - view/
-   - header.tpl
-   - footer.tpl
-   - **base.tpl**
+  - htdocs/
+    - js/
+    - images/
+    - css/
+    - **index.php**
+    -.htaccess
+  - includes/
+    - core/
+    - model/
+    - **{AppName}.php**
+  - templates/
+    - view/
+     - header.tpl
+     - footer.tpl
+     - **base.tpl**
 
 This directory structure assumes that I am building an application that exists on it’s own domain and I have control of server configuration to the point where I can place the includes and templates directories outside of the document root but still have them in the include_path of PHP. Sometimes when I don’t have this level of control on the server, I’ll just place those two files inside of htdocs/ and add rules to .htaccess to restrict direct access.
 
@@ -87,7 +87,7 @@ This file is extremely lightweight. It handles every request that is not directe
 #### .htaccess
 mod_rewrite is a beast, but I’ve developed a lightweight ruleset that I use on all my projects that traps every request, checks to see if that file exists, and if it doesn’t passes the request to index.php with the rest of the path sent as a request parameter.
 
-```
+```conf
 RewriteEngine On
 RewriteBase /
 RewriteRule ^js/(.+)$ js/$1 [L]
