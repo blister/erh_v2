@@ -1,5 +1,5 @@
 # How I Build PHP Applications
-- April 21st, 2010 
+April 21st, 2010 
 
 I think that everyone who does web development for a living will agree that PHP is not the best language for building applications. The common complaints are:
 
@@ -15,19 +15,19 @@ There is a lot to hate about PHP. There are too many articles [on how](https://w
 
 I agree completely. PHP does suck. It’s not my favorite language to work with and if I had a choice, I would choose just about any other language over PHP.
 
-### PHP Pays the Bills
+## PHP Pays the Bills
 I have a wife, and she likes it when we are able to buy food for our children. Unfortunately for me, PHP development has been very, very good to me. Writing code in PHP gives me a steady income that far exceeds the income I would make if I tried to make websites using Commodore64 BASIC. Being a capitalist, I realize that PHP, for all it’s flaws (I’m looking at you array() declaration syntax), is such a pervasive part of the core of the internet that it’s trivial for a good developer to get a great paying job working with PHP. PHP is installed on just about every server on the planet and a lot of really good companies use PHP simply because it’s so easy to get developers who know PHP. The other benefit to PHP is that it’s so simple and ridiculous that any programmer who doesn’t know PHP could master the basics in a day and be building pretty decent applications within a week or two. So, PHP certainly makes good financial sense all around.
 
 But it’s still a miserable language to work with.
 
-### Here’s Why
+## Here’s Why
 In just about every development job I’ve ever had, I’m generally the only developer on a project at any one time. I get assigned a task and am told “build this application by this date.” and sent off to do my thing. Over the years, I’ve developed a development process that I use to allow me to build applications of high complexity with little pain and suffering.
 
 As a developer, I tend to shy away from large pre-built systems like Drupal and Joomla and I loathe large frameworks like CodeIgniter and the like. I like to build apps that keep my work close to the core, working with the native API and controlling my page output. I like SQL and prefer to write my queries myself rather than rely on behind-the-scenes magic that various ActiveRecord implementations provide.
 
 In past projects I’ve worked on that used massive frameworks, I always seem to spend 90% of my time working the 10% of functionality that these frameworks do not natively provide. I’ve learned to trust my instincts and just write the code that I need for the application and ignore the promises of these frameworks to get me from point A to point B faster than doing it myself.
 
-### The Promises of Frameworks
+## The Promises of Frameworks
 These frameworks all promise rapid development through pre-built methods and APIs that take me from Point A (the idea of the app I have to build) to Point B (the finished product). The problem I’ve found is that in the applications I need to build, Point B is never where I need to go. For example, let’s say that I’m building a Content Management System for work. The application flow looks something like this:
 
 1. User views a page that has tabular data retrieved from the database.
@@ -78,13 +78,13 @@ The first thing I do when I start a new project is build out my directory struct
 
 This directory structure assumes that I am building an application that exists on it’s own domain and I have control of server configuration to the point where I can place the includes and templates directories outside of the document root but still have them in the include_path of PHP. Sometimes when I don’t have this level of control on the server, I’ll just place those two files inside of htdocs/ and add rules to .htaccess to restrict direct access.
 
-### htdocs/
+## htdocs/
 The htdocs folder (or whatever you want to name your document root) is where I put all the files that are accessible to the outside world. I don’t put any scripts in there to perform any logic. It’s simply static files (with the exception of index.php).
 
-#### index.php
+### index.php
 This file is extremely lightweight. It handles every request that is not directed to a static file in htdocs/ and immediately sends control of the application logic to my “Controller”.
 
-#### .htaccess
+### .htaccess
 mod_rewrite is a beast, but I’ve developed a lightweight ruleset that I use on all my projects that traps every request, checks to see if that file exists, and if it doesn’t passes the request to index.php with the rest of the path sent as a request parameter.
 
 ```conf
@@ -99,19 +99,19 @@ RewriteCond %{SCRIPT_FILENAME} !-d
 RewriteRule ^(.+)$ index.php?path=$1&%{QUERY_STIRNG} [L]
 ```
 
-### includes/
+## includes/
 Inside the includes folder I always place all of my application logic. I always make a file that I name after the name of the application I am building that serves as my “Controller”. What it basically does is create a global object singleton that I use to put all of my application’s logical methods into. I also store data inside of this object for the templating process that occurs later.
 
-#### core/
+### core/
 Inside the core directory I keep a few pre-built scripts that I’ve written that I lug around between projects. I will probably open source these sometime soon to go with this article, but it’s just about the most lightweight and basic “PHP framework” that has ever existed. Inside core/ you’ll find things like DB.php which is a generic class to provide database connectivity, and things like User.php, which I use to manage user accounts and session interactivity. These “core” parts of my framework have evolved quite organically over the last few years and are extremely lightweight. The DB.php script doesn’t provide a crazy new way to query a database, it really just provides AppName.php with a MySQLi database handle and pushes error data into my error stack instead of just die()ing like most people do when the database has an error.
 
-#### model/
+### model/
 In this folder, I store all of the scripts that handle the hardcore logic for the application. Generally I have scripts in here broken down by which view they are needed for, but I decide what to put here on a case-by-case basis.
 
-#### {AppName}.php
+### {AppName}.php
 If I’m building a search engine, I’ll name this script “Search.php” and have the object it creates be called $Search. The name doesn’t really matter. I generally just use Common Sense. This script generally doesn’t do any heavy lifting for my application, but will look at the request (stored in the $_REQUEST['path'] variable) and decide what model script needs to handle the request.
 
-### templates/
+## templates/
 I store all of my output templates in the templates folder. I generally create a file called base.tpl that defines the overall output structure of my site. The HTML structure is defined in base.tpl along with all the script tags and CSS declarations. Inside the body tag, I generally will then have base.tpl load header.tpl at the top, footer.tpl at the bottom, and call the view template in between them. In some project’s I’ll use a CSS framework like YUI and have a pre-built page structure defined in base.tpl.
 
 ```html
