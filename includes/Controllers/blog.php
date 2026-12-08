@@ -49,7 +49,7 @@
 		if ( is_file($post_file) && is_readable($post_file) ) {
 			$contents = file_get_contents($post_file);
 
-			$article['contents'] = $contents;
+			$article_object['contents'] = $contents;
 		}
 		
 		$App->objects['article'] = $article_object;
